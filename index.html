@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5e9dd">
+<title>Gesson</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #f5e9dd;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#title {
+    opacity: 0;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    transform: translateY(15px);
+}
+
+#title.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#frontDog {
+    opacity: 0;
+    transform-origin: 500px 430px;
+}
+
+#package {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+#package.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#frontDog.show {
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+#sideDog {
+    transform-origin: center;
+}
+
+#hint {
+    position: fixed;
+    bottom: 22px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 3px;
+    color: #967762;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+#hint.show {
+    opacity: .65;
+}
+
+</style>
+</head>
+
+<body>
+
+<svg id="scene" viewBox="0 0 1000 600"
+     preserveAspectRatio="xMidYMid slice"
+     xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+    <linearGradient id="sky" x2="0" y2="1">
+        <stop offset="0" stop-color="#faf2e9"/>
+        <stop offset="1" stop-color="#eddbca"/>
+    </linearGradient>
+
+    <linearGradient id="ground" x2="0" y2="1">
+        <stop offset="0" stop-color="#e6c6a9"/>
+        <stop offset="1" stop-color="#d5b294"/>
+    </linearGradient>
+
+    <linearGradient id="whiteFur" x2="0" y2="1">
+        <stop offset="0" stop-color="#fffefa"/>
+        <stop offset="1" stop-color="#e9e3da"/>
+    </linearGradient>
+
+    <linearGradient id="brownFur" x2="1" y2="1">
+        <stop offset="0" stop-color="#b77c50"/>
+        <stop offset="1" stop-color="#79452e"/>
+    </linearGradient>
+
+    <linearGradient id="boxColor" x2="0" y2="1">
+        <stop offset="0" stop-color="#f8e3c9"/>
+        <stop offset="1" stop-color="#d8ae86"/>
+    </linearGradient>
+
+    <filter id="blur">
+        <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <filter id="softShadow">
+        <feGaussianBlur stdDeviation="4"/>
+    </filter>
+
+</defs>
+
+<!-- SFONDO -->
+
+<rect width="1000" height="600" fill="url(#sky)"/>
+
+<circle cx="800" cy="115" r="52" fill="#fff5df" opacity=".7"/>
+
+<g id="scenery" opacity=".35">
+    <g fill="#c8a88d">
+        <path d="M20 420 L65 250 L110 420Z"/>
+        <path d="M85 420 L145 210 L205 420Z"/>
+        <path d="M780 420 L840 240 L900 420Z"/>
+        <path d="M875 420 L930 270 L985 420Z"/>
+    </g>
+
+    <g fill="#b9a087" opacity=".3">
+        <circle cx="100" cy="230" r="65"/>
+        <circle cx="160" cy="200" r="85"/>
+        <circle cx="860" cy="230" r="85"/>
+        <circle cx="940" cy="200" r="70"/>
+    </g>
+</g>
+
+<rect y="420" width="1000" height="180" fill="url(#ground)"/>
+
+<path d="M0 420 Q250 410 500 420 T1000 420"
+      fill="none" stroke="#c49f82" stroke-width="2" opacity=".5"/>
+
+<g id="groundMarks" opacity=".2" stroke="#ad8567" fill="none">
+    <path d="M20 470 Q100 465 180 470"/>
+    <path d="M350 510 Q450 505 550 510"/>
+    <path d="M700 465 Q800 460 900 465"/>
+</g>
+
+<!-- OMBRA -->
+
+<ellipse id="shadow" cx="0" cy="438" rx="90" ry="12"
+         fill="#76533c" opacity=".2" filter="url(#blur)"/>
+<!-- CANE DI PROFILO: CORSA -->
+
+<g id="sideDog">
+
+    <!-- CODA -->
+
+    <g id="tail">
+        <path d="M177 240 Q145 220 140 190 Q136 174 148 169"
+              fill="none" stroke="#fffefa"
+              stroke-width="18" stroke-linecap="round"/>
+        <path d="M145 183 Q137 172 147 166"
+              fill="none" stroke="#a56c43"
+              stroke-width="13" stroke-linecap="round"/>
+    </g>
+
+    <!-- ZAMPA POSTERIORE LONTANA -->
+
+    <g id="hindFar">
+        <path d="M173 270 Q160 303 177 326"
+              fill="none" stroke="#e8e2d9"
+              stroke-width="19" stroke-linecap="round"/>
+        <path d="M177 326 Q190 342 206 336"
+              fill="none" stroke="#e8e2d9"
+              stroke-width="16" stroke-linecap="round"/>
+        <path d="M203 336 Q210 334 213 330"
+              fill="none" stroke="#cfc8bd" stroke-width="2"/>
+    </g>
+
+    <!-- ZAMPA ANTERIORE LONTANA -->
+
+    <g id="frontFar">
+        <path d="M260 275 Q280 302 303 313"
+              fill="none" stroke="#e8e2d9"
+              stroke-width="19" stroke-linecap="round"/>
+        <path d="M303 313 Q322 313 330 302"
+              fill="none" stroke="#e8e2d9"
+              stroke-width="16" stroke-linecap="round"/>
+    </g>
+
+    <!-- CORPO -->
+
+    <path d="M105 202
+             Q120 174 160 174
+             L220 180
+             Q265 180 282 213
+             Q300 245 274 277
+             Q250 303 210 291
+             L130 284
+             Q91 278 89 245
+             Q88 220 105 202Z"
+          fill="url(#whiteFur)"
+          stroke="#d8d1c7" stroke-width="2"/>
+
+    <!-- MACCHIE DEL MANTELLO -->
+
+    <path d="M105 197
+             Q128 170 158 179
+             Q181 187 179 214
+             Q175 239 148 244
+             Q117 245 98 226
+             Q91 210 105 197Z"
+          fill="url(#brownFur)"/>
+
+    <path d="M189 182
+             Q222 170 252 192
+             Q271 209 257 234
+             Q235 252 207 239
+             Q184 223 189 182Z"
+          fill="url(#brownFur)"/>
+
+    <!-- ZAMPA POSTERIORE VICINA -->
+
+    <g id="hindNear">
+        <path d="M151 273 Q140 303 153 326"
+              fill="none" stroke="#fffefa"
+              stroke-width="21" stroke-linecap="round"/>
+        <path d="M153 326 Q163 341 183 337"
+              fill="none" stroke="#fffefa"
+              stroke-width="17" stroke-linecap="round"/>
+    </g>
+
+    <!-- ZAMPA ANTERIORE VICINA -->
+
+    <g id="frontNear">
+        <path d="M257 267 Q277 299 278 326"
+              fill="none" stroke="#fffefa"
+              stroke-width="21" stroke-linecap="round"/>
+        <path d="M278 326 Q290 340 311 332"
+              fill="none" stroke="#fffefa"
+              stroke-width="17" stroke-linecap="round"/>
+    </g>
+
+    <!-- COLLO -->
+
+    <path d="M245 187 Q273 163 304 185
+             Q327 207 310 249
+             Q294 273 270 255
+             Q249 232 245 187Z"
+          fill="url(#whiteFur)"
+          stroke="#d8d1c7" stroke-width="2"/>
+
+    <!-- TESTA -->
+
+    <path d="M278 153
+             Q306 125 348 137
+             Q386 147 397 179
+             Q410 211 385 237
+             Q358 257 321 242
+             Q289 228 278 198
+             Q269 175 278 153Z"
+          fill="url(#whiteFur)"
+          stroke="#d8d1c7" stroke-width="2"/>
+
+    <!-- MACCHIA TESTA -->
+
+    <path d="M280 153
+             Q302 126 332 138
+             Q356 148 350 177
+             Q340 202 312 202
+             Q286 194 278 174
+             Q273 162 280 153Z"
+          fill="url(#brownFur)"/>
+
+    <!-- ORECCHIO -->
+
+    <path d="M337 143
+             Q356 112 382 129
+             Q407 145 390 184
+             Q378 207 357 188
+             Q344 174 337 143Z"
+          fill="#855033" stroke="#75432c" stroke-width="2"/>
+
+    <path d="M357 148 Q378 139 382 158"
+          stroke="#c18a65" stroke-width="3"
+          fill="none" opacity=".7"/>
+
+    <!-- MUSO -->
+
+    <path d="M365 188
+             Q399 171 425 194
+             Q447 213 425 237
+             Q402 256 374 239
+             Q350 224 365 188Z"
+          fill="#fffefa" stroke="#e1dacf" stroke-width="2"/>
+
+    <!-- NASO -->
+
+    <ellipse cx="433" cy="207" rx="10" ry="8" fill="#30241e"/>
+    <ellipse cx="436" cy="204" rx="3" ry="2" fill="#fff" opacity=".7"/>
+
+    <!-- OCCHIO -->
+
+    <ellipse cx="361" cy="174" rx="6" ry="7" fill="#30241e"/>
+    <circle cx="363" cy="171" r="2" fill="white"/>
+
+    <!-- BOCCA -->
+
+    <path d="M407 235 Q418 242 427 231"
+          stroke="#80614f" stroke-width="2"
+          fill="none" stroke-linecap="round"/>
+
+</g>
+<!-- CANE FRONTALE -->
+
+<g id="frontDog">
+
+    <!-- CODA LATERALE -->
+
+    <path d="M410 338 Q366 319 376 288 Q384 275 395 286"
+          fill="none" stroke="#fffefa"
+          stroke-width="19" stroke-linecap="round"/>
+
+    <path d="M380 290 Q375 277 387 278"
+          fill="none" stroke="#a56c43"
+          stroke-width="13" stroke-linecap="round"/>
+
+    <!-- ZAMPE POSTERIORI -->
+
+    <path d="M442 385 Q430 411 432 437 Q431 445 412 446"
+          fill="none" stroke="#eee9e0"
+          stroke-width="24" stroke-linecap="round"/>
+
+    <path d="M558 385 Q570 411 568 437 Q570 445 589 446"
+          fill="none" stroke="#eee9e0"
+          stroke-width="24" stroke-linecap="round"/>
+
+    <!-- CORPO FRONTALE -->
+
+    <path d="M390 295
+             Q390 250 430 238
+             Q500 216 570 238
+             Q610 252 610 295
+             L591 379
+             Q570 409 500 407
+             Q430 409 409 379Z"
+          fill="url(#whiteFur)"
+          stroke="#d8d1c7" stroke-width="2"/>
+
+    <!-- MACCHIA SUL DORSO -->
+
+    <path d="M390 285 Q394 243 437 237
+             Q462 236 467 267
+             Q460 300 434 314
+             Q405 308 390 285Z"
+          fill="url(#brownFur)"/>
+
+    <path d="M533 241 Q575 233 602 272
+             Q606 293 580 311
+             Q550 311 532 286Z"
+          fill="url(#brownFur)"/>
+
+    <!-- PETTO BIANCO -->
+
+    <path d="M465 282 Q500 267 535 282
+             L555 380 Q500 415 445 380Z"
+          fill="#fffefa"/>
+
+    <!-- ZAMPE ANTERIORI -->
+
+    <path d="M430 369 Q412 402 419 438 Q416 451 397 450"
+          fill="none" stroke="#fffefa"
+          stroke-width="26" stroke-linecap="round"/>
+
+    <path d="M570 369 Q588 402 581 438 Q584 451 603 450"
+          fill="none" stroke="#fffefa"
+          stroke-width="26" stroke-linecap="round"/>
+
+    <!-- TESTA -->
+
+    <path d="M408 174
+             Q413 117 465 105
+             Q500 95 535 105
+             Q587 117 592 174
+             Q598 224 560 250
+             Q530 271 500 268
+             Q470 271 440 250
+             Q402 224 408 174Z"
+          fill="url(#whiteFur)"
+          stroke="#d8d1c7" stroke-width="2"/>
+
+    <!-- ORECCHIO SINISTRO -->
+
+    <path d="M426 132
+             Q388 87 379 130
+             Q368 178 421 208
+             Q445 204 445 174Z"
+          fill="#855033" stroke="#75432c" stroke-width="2"/>
+
+    <path d="M415 137 Q400 126 402 153"
+          stroke="#bd8966" stroke-width="3"
+          fill="none"/>
+
+    <!-- ORECCHIO DESTRO -->
+
+    <path d="M574 132
+             Q612 87 621 130
+             Q632 178 579 208
+             Q555 204 555 174Z"
+          fill="#855033" stroke="#75432c" stroke-width="2"/>
+
+    <path d="M585 137 Q600 126 598 153"
+          stroke="#bd8966" stroke-width="3"
+          fill="none"/>
+
+    <!-- MACCHIA CENTRALE -->
+
+    <path d="M442 112 Q468 96 483 120
+             Q492 146 469 171
+             Q448 176 435 153Z"
+          fill="url(#brownFur)"/>
+
+    <!-- OCCHI -->
+
+    <ellipse cx="458" cy="178" rx="9" ry="11" fill="#30241e"/>
+    <ellipse cx="542" cy="178" rx="9" ry="11" fill="#30241e"/>
+
+    <circle cx="461" cy="174" r="3" fill="white"/>
+    <circle cx="545" cy="174" r="3" fill="white"/>
+
+    <!-- SOPRACCIGLIA -->
+
+    <path d="M443 161 Q456 153 470 161"
+          fill="none" stroke="#805037"
+          stroke-width="2.5" stroke-linecap="round"/>
+
+    <path d="M530 161 Q544 153 557 161"
+          fill="none" stroke="#805037"
+          stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- MUSO -->
+
+    <ellipse cx="500" cy="218" rx="49" ry="36"
+             fill="#fffefa" stroke="#e0d9ce" stroke-width="2"/>
+
+    <ellipse cx="500" cy="201" rx="13" ry="10"
+             fill="#30241e"/>
+
+    <ellipse cx="504" cy="198" rx="4" ry="2.5"
+             fill="#fff" opacity=".7"/>
+
+    <!-- BOCCA -->
+
+    <path d="M500 211 L500 229
+             M500 229 Q483 246 468 229
+             M500 229 Q517 246 532 229"
+          fill="none" stroke="#755647"
+          stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- ESPRESSIONE -->
+
+    <path d="M467 249 Q500 261 533 249"
+          fill="none" stroke="#e3d5c8"
+          stroke-width="2"/>
+
+</g>
+<!-- PACCHETTO DAVANTI AL CANE -->
+
+<g id="package">
+
+    <ellipse cx="500" cy="463" rx="115" ry="12"
+             fill="#8a654a" opacity=".16" filter="url(#softShadow)"/>
+
+    <!-- SCATOLA -->
+
+    <path d="M405 370 L595 370 L611 461
+             Q500 478 389 461Z"
+          fill="url(#boxColor)"
+          stroke="#bd9874" stroke-width="2"/>
+
+    <!-- LATO SCATOLA -->
+
+    <path d="M595 370 L611 461 L630 450 L616 363Z"
+          fill="#c69d76"
+          stroke="#ad825f" stroke-width="1.5"/>
+
+    <!-- COPERCHIO -->
+
+    <path d="M390 362 L500 337 L619 361
+             L500 391Z"
+          fill="#f6e5d2"
+          stroke="#bd9874" stroke-width="2"/>
+
+    <path d="M390 362 L500 391 L500 402 L389 372Z"
+          fill="#dfbd9c"/>
+
+    <path d="M500 391 L619 361 L616 374 L500 402Z"
+          fill="#d2a980"/>
+
+    <!-- NASTRO -->
+
+    <path d="M481 346 L519 346 L530 467 L470 467Z"
+          fill="#9d684b" opacity=".85"/>
+
+    <path d="M500 340 Q461 310 447 336
+             Q442 356 500 365
+             Q558 356 553 336
+             Q539 310 500 340Z"
+          fill="none" stroke="#a46d4d" stroke-width="8"/>
+
+    <path d="M500 340 Q480 312 460 330"
+          fill="none" stroke="#c28e6b"
+          stroke-width="3"/>
+
+    <!-- ETICHETTA -->
+
+    <path d="M417 392 Q500 378 583 392
+             L586 438 Q500 451 414 438Z"
+          fill="#fff7eb"
+          stroke="#b48b6d" stroke-width="1.5"/>
+
+    <text x="500" y="426"
+          text-anchor="middle"
+          font-family="Georgia, serif"
+          font-size="29"
+          letter-spacing="2"
+          fill="#80533b">
+        Gesson
+    </text>
+
+    <path d="M460 433 Q500 440 540 433"
+          fill="none" stroke="#c49b7c"
+          stroke-width="1"/>
+
+    <!-- PICCOLO CUORE -->
+
+    <path d="M500 446
+             C490 435 476 445 500 460
+             C524 445 510 435 500 446Z"
+          fill="#a96c5a"/>
+
+</g>
+
+<!-- SCRITTA SUPERIORE -->
+
+<g id="title">
+    <text x="500" y="82"
+          text-anchor="middle"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="66"
+          letter-spacing="6"
+          fill="#80533b">
+        Gesson
+    </text>
+
+    <path d="M420 103 Q500 115 580 103"
+          fill="none" stroke="#b58a6d"
+          stroke-width="1.5"/>
+
+    <circle cx="500" cy="109" r="2.5" fill="#b58a6d"/>
+</g>
+
+</svg>
+
+<div id="hint">TOCCA PER RICOMINCIARE</div>
+<script>
+const sideDog = document.getElementById("sideDog");
+const frontDog = document.getElementById("frontDog");
+const shadow = document.getElementById("shadow");
+const scenery = document.getElementById("scenery");
+const groundMarks = document.getElementById("groundMarks");
+const tail = document.getElementById("tail");
+
+const title = document.getElementById("title");
+const packageGroup = document.getElementById("package");
+const hint = document.getElementById("hint");
+
+const hindNear = document.getElementById("hindNear");
+const hindFar = document.getElementById("hindFar");
+const frontNear = document.getElementById("frontNear");
+const frontFar = document.getElementById("frontFar");
+
+let raf = null;
+let startTime = null;
+let running = false;
+
+const duration = 5700;
+
+const clamp = (v, min = 0, max = 1) =>
+    Math.max(min, Math.min(max, v));
+
+function smooth(t) {
+    return t * t * (3 - 2 * t);
+}
+
+function easeOut(t) {
+    return 1 - Math.pow(1 - t, 3);
+}
+
+function setLeg(group, angle, pivotX, pivotY) {
+    group.setAttribute(
+        "transform",
+        `rotate(${angle},${pivotX},${pivotY})`
+    );
+}
+
+function animate(timestamp) {
+
+    if (startTime === null) startTime = timestamp;
+
+    const elapsed = timestamp - startTime;
+    const t = clamp(elapsed / duration);
+
+    // FASI DELL'ANIMAZIONE
+    // 0 - 70%: corsa
+    // 70 - 82%: frenata
+    // 82 - 100%: rotazione frontale
+
+    const runFactor = 1 - smooth(clamp((t - .68) / .16));
+
+    // POSIZIONE ORIZZONTALE
+
+    const travel = easeOut(clamp(t / .78));
+
+    const x = -490 + travel * 990;
+
+    // RIMBALZO NATURALE DEL CORPO
+
+    const frequency = elapsed * .018;
+
+    const bounce = runFactor > .01
+        ? Math.abs(Math.sin(frequency * 2)) * 8 * runFactor
+        : 0;
+
+    // INCLINAZIONE E ASSETTO
+
+    const bodyTilt = Math.sin(frequency) * 2.5 * runFactor;
+
+    sideDog.setAttribute(
+        "transform",
+        `translate(${x},${-bounce}) rotate(${bodyTilt},250,260)`
+    );
+
+    // OMBRA
+
+    shadow.setAttribute("cx", x + 250);
+    shadow.setAttribute("rx", 95 - bounce * .8);
+
+    // SFONDO IN SCORRIMENTO
+
+    const backgroundOffset = -travel * 240;
+
+    scenery.setAttribute(
+        "transform",
+        `translate(${backgroundOffset * .5},0)`
+    );
+
+    groundMarks.setAttribute(
+        "transform",
+        `translate(${backgroundOffset * 1.4},0)`
+    );
+
+    // CICLO DI CORSA: GALOPPO
+    // Le zampe si muovono avanti e indietro
+    // attorno alle articolazioni, non verticalmente.
+
+    const phase = frequency;
+
+    const swing = 40 * runFactor;
+
+    // Coppia diagonale 1
+    const diagonalA = Math.sin(phase) * swing;
+
+    // Coppia diagonale 2, opposta
+    const diagonalB = Math.sin(phase + Math.PI) * swing;
+
+    setLeg(hindNear, diagonalA, 151, 270);
+    setLeg(frontFar, diagonalA, 260, 275);
+
+    setLeg(hindFar, diagonalB, 173, 270);
+    setLeg(frontNear, diagonalB, 257, 267);
+
+    // LEGGERA FLESSIONE DELLE ZAMPE
+    // Simula l'alternanza tra spinta e raccolta.
+
+    const tuckA = Math.max(0, Math.sin(phase + .8)) * 13 * runFactor;
+    const tuckB = Math.max(0, Math.sin(phase + Math.PI + .8)) * 13 * runFactor;
+
+    hindNear.setAttribute(
+        "transform",
+        `rotate(${diagonalA},151,270) translate(0,${tuckA})`
+    );
+
+    frontFar.setAttribute(
+        "transform",
+        `rotate(${diagonalA},260,275) translate(0,${tuckA})`
+    );
+
+    hindFar.setAttribute(
+        "transform",
+        `rotate(${diagonalB},173,270) translate(0,${tuckB})`
+    );
+
+    frontNear.setAttribute(
+        "transform",
+        `rotate(${diagonalB},257,267) translate(0,${tuckB})`
+    );
+
+    // CODA CHE SI MUOVE
+
+    const tailAngle =
+        Math.sin(elapsed * .012) * 20 * runFactor +
+        Math.sin(elapsed * .025) * 5;
+
+    tail.setAttribute(
+        "transform",
+        `rotate(${tailAngle},177,240)`
+    );
+    // TRANSIZIONE ALLA POSIZIONE FRONTALE
+
+    const turnProgress = smooth(clamp((t - .77) / .13));
+
+    sideDog.style.opacity = 1 - turnProgress;
+
+    // Il cane frontale entra progressivamente.
+    frontDog.style.opacity = turnProgress;
+
+    const frontScale = .9 + turnProgress * .1;
+
+    frontDog.setAttribute(
+        "transform",
+        `translate(0,${(1 - turnProgress) * 25}) scale(${frontScale})`
+    );
+
+    // PACCHETTO
+
+    if (t >= .89) {
+        packageGroup.classList.add("show");
+        title.classList.add("show");
+    }
+
+    // FINE
+
+    if (t >= 1) {
+
+        running = false;
+
+        sideDog.style.opacity = 0;
+        frontDog.style.opacity = 1;
+
+        frontDog.setAttribute("transform", "translate(0,0)");
+
+        title.classList.add("show");
+        packageGroup.classList.add("show");
+        hint.classList.add("show");
+
+        return;
+    }
+
+    raf = requestAnimationFrame(animate);
+}
+
+function reset() {
+
+    if (running) return;
+
+    cancelAnimationFrame(raf);
+
+    running = true;
+    startTime = null;
+
+    // RESET GRAFICO
+
+    sideDog.style.opacity = 1;
+    sideDog.setAttribute("transform", "translate(-490,0)");
+
+    frontDog.style.opacity = 0;
+    frontDog.setAttribute("transform", "translate(0,25)");
+
+    title.classList.remove("show");
+    packageGroup.classList.remove("show");
+    hint.classList.remove("show");
+
+    shadow.setAttribute("cx", "-240");
+    shadow.setAttribute("rx", "90");
+
+    scenery.removeAttribute("transform");
+    groundMarks.removeAttribute("transform");
+
+    hindNear.removeAttribute("transform");
+    hindFar.removeAttribute("transform");
+    frontNear.removeAttribute("transform");
+    frontFar.removeAttribute("transform");
+    tail.removeAttribute("transform");
+
+    raf = requestAnimationFrame(animate);
+}
+
+// AVVIO AUTOMATICO
+
+window.addEventListener("load", () => {
+    reset();
+});
+
+// RIAVVIO CON CLICK O TOCCO
+
+document.addEventListener("pointerdown", () => {
+    if (!running) reset();
+});
+
+</script>
+
+</body>
+</html>
